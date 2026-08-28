@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SR Production - Cinematic AI Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Glassmorphism & Atmospheric Effects */
+        .glass-panel {
+            background: rgba(16, 20, 21, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(29, 32, 34, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .glow-accent {
+            box-shadow: 0 0 30px rgba(255, 193, 7, 0.3);
+        }
+        
+        .glow-accent-cyan {
+             box-shadow: 0 0 20px rgba(255, 179, 0, 0.2);
+        }
+
+        /* Animations */
+        @keyframes subtle-breath {
+            0% { opacity: 0.8; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.8; transform: scale(0.98); }
+        }
+        
+        .ai-chip-anim {
+            animation: subtle-breath 4s infinite ease-in-out;
+        }
+
+        @keyframes bg-drift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+        
+        .cinematic-bg {
+             background-image: radial-gradient(circle at 10% 20%, rgba(255, 193, 7, 0.08) 0%, transparent 40%),
+                               radial-gradient(circle at 90% 80%, rgba(255, 179, 0, 0.05) 0%, transparent 40%);
+             background-size: 200% 200%;
+             animation: bg-drift 30s ease infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#ffc107",
+                        "on-primary": "#3e2e00",
+                        "primary-container": "#5b4300",
+                        "on-primary-container": "#ffe48a",
+                        "primary-fixed": "#ffe48a",
+                        "on-primary-fixed": "#251a00",
+                        "primary-fixed-dim": "#ebc000",
+                        "on-primary-fixed-variant": "#5b4300",
+                        "secondary": "#ffb300",
+                        "on-secondary": "#422c00",
+                        "secondary-container": "#5f4100",
+                        "on-secondary-container": "#ffde9c",
+                        "secondary-fixed": "#ffde9c",
+                        "on-secondary-fixed": "#271900",
+                        "secondary-fixed-dim": "#e0a000",
+                        "on-secondary-fixed-variant": "#5f4100",
+                        "tertiary": "#d2c589",
+                        "on-tertiary": "#363100",
+                        "tertiary-container": "#4e4800",
+                        "on-tertiary-container": "#efe0a3",
+                        "tertiary-fixed": "#efe0a3",
+                        "on-tertiary-fixed": "#201c00",
+                        "tertiary-fixed-dim": "#d2c589",
+                        "on-tertiary-fixed-variant": "#4e4800",
+                        "surface-container-highest": "#323537",
+                        "surface": "#101415",
+                        "surface-tint": "#ffc107",
+                        "error-container": "#93000a",
+                        "outline": "#999080",
+                        "inverse-surface": "#e0e3e5",
+                        "on-surface": "#e0e3e5",
+                        "surface-bright": "#363a3b",
+                        "inverse-on-surface": "#2d3133",
+                        "background": "#101415",
+                        "surface-dim": "#101415",
+                        "outline-variant": "#4f4639",
+                        "surface-container-low": "#191c1e",
+                        "on-background": "#e0e3e5",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#cbc3d7",
+                        "surface-container-high": "#272a2c",
+                        "surface-container": "#1d2022",
+                        "surface-container-lowest": "#0b0f10",
+                        "surface-variant": "#323537"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "32px",
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-hero": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-hero": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden cinematic-bg font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/10 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface hover:text-primary transition-colors" href="#">
+                SR Production
+            </a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-sm text-label-sm uppercase tracking-wider" href="#">Our AI</a>
+<a class="text-on-surface/70 hover:text-on-surface transition-colors duration-300 hover:bg-white/5 px-3 py-1.5 rounded-lg font-label-sm text-label-sm uppercase tracking-wider" href="#">Gallery</a>
+<a class="text-on-surface/70 hover:text-on-surface transition-colors duration-300 hover:bg-white/5 px-3 py-1.5 rounded-lg font-label-sm text-label-sm uppercase tracking-wider" href="#">Process</a>
+<a class="text-on-surface/70 hover:text-on-surface transition-colors duration-300 hover:bg-white/5 px-3 py-1.5 rounded-lg font-label-sm text-label-sm uppercase tracking-wider" href="#">Team</a>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<button class="text-on-surface/70 hover:text-on-surface font-label-sm text-label-sm transition-colors scale-95 active:scale-90 px-4 py-2">
+                    Login
+                </button>
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-2 rounded-full glow-accent hover:bg-primary-fixed transition-all scale-95 active:scale-90 font-bold uppercase tracking-wider">
+                    Get Started
+                </button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined text-3xl" data-icon="menu">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-24 pb-section-gap px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto overflow-hidden">
+<!-- Background Image/Video Placeholder -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-30 mix-blend-screen" data-alt="A sprawling, hyper-realistic cinematic landscape generated by AI. Dark, moody atmosphere with neon electric violet and cyan light streaks piercing through a dramatic, cloudy sky above a futuristic, monolithic city. Rendered in extremely high resolution, glassmorphism UI elements floating in the foreground. High-end, premium aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEzzlxqUrJ90uYc772sdxkauFsUBg0z9HaVl8D7EbiCY-Fg0BtP1SJ5zAdBE0cLrcgA91HeoJ_pY9LI4yoQ4xkmY0g7m5gA1wPrGwjK4bxvVnOt5FsafU3kUnAXwiXTuS25H47KXXdV6MZJ8ehQXmkTDBmBFxNC1zEsXApBVzvu6wvajzTVryBupkEJ1wL28cxz8GEkSPONsKwpQAi4zIZcWc_7gYtzR4AtSWmKWKmoluhHVh1dsu0')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto gap-8">
+<div class="inline-flex items-center gap-2 bg-surface-container/50 border border-white/10 px-4 py-2 rounded-full backdrop-blur-md ai-chip-anim">
+<span class="w-2 h-2 rounded-full bg-secondary glow-accent-cyan"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">v4.0 Vision Model Active</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-hero md:text-display-hero text-on-surface">
+                    Direct the <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Future</span> of Cinema.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Harness the raw power of emotional AI. Generate, edit, and orchestrate breathtaking cinematic sequences with intuitive prompt-based direction.
+                </p>
+<div class="flex flex-col sm:flex-row items-center gap-6 mt-4">
+<button class="group flex items-center gap-3 bg-surface text-on-surface px-8 py-4 rounded-full border border-white/20 hover:border-primary/50 transition-all duration-300 hover:bg-surface-container-high relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="play_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-widest relative z-10">Watch Showreel</span>
+</button>
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full glow-accent hover:bg-primary-fixed transition-all hover:scale-105 active:scale-95 font-label-sm text-label-sm font-bold uppercase tracking-widest">
+                        Initialize Project
+                    </button>
+</div>
+</div>
+</section>
+<!-- Mission Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Inspiring Humanity <br/>Through Synthetic Reality.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        We don't just generate pixels; we synthesize emotion. SR Production's proprietary diffusion models are trained on centuries of cinematic mastery, enabling creators to translate pure imagination into breathtaking visual narratives. The screen is no longer a barrier—it's a canvas for infinite stories.
+                    </p>
+<div class="pt-4">
+<a class="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors font-label-sm text-label-sm uppercase tracking-wider font-bold" href="#">
+                            Read Our Manifesto <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden glass-card h-[400px]">
+<div class="w-full h-full bg-cover bg-center opacity-80 mix-blend-luminosity" data-alt="Abstract representation of an artificial intelligence neural network processing cinematic imagery. Glowing, translucent nodes of electric violet and cyan connecting in a complex, deep 3D web over a deep charcoal dark mode background. High-tech, sophisticated, glassmorphism aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaKPqAGKVnLXoYeW0FP_9eMDqDLvjbcXg_87bFa3GvWwOL-Uh-sIBKgewJnT9D7KNzaRtyqBKGY7WBCINHwyKUtIHSFBwLpSYZYqhqZZKQSER2itD2gLWCxq311OnwMpvCR5f0LJ7rEDNP3NmHIQcHADF1zQJpTPupXRRe1BmteRr9DWbkhZcuA21TbphYAuhEnTRCb41dlgn7GkZNmZcr347Z6Bu6-Vrkr7GlAmKS7qsPqH5UQrp0')"></div>
+<!-- Decorative gradient overlay -->
+<div class="absolute inset-0 bg-gradient-to-tr from-surface via-transparent to-primary/20 pointer-events-none"></div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto relative z-10">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface">The Engine of Imagination</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:grid-rows-2">
+<!-- Large Feature -->
+<div class="md:col-span-2 glass-card rounded-2xl p-8 flex flex-col justify-end min-h-[300px] group hover:border-primary/30 transition-colors">
+<div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="bolt">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 relative z-10">Real-Time Synthesis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md relative z-10">Render complex, 4K narrative sequences faster than real-time. Our specialized edge infrastructure puts a Hollywood studio in your browser.</p>
+</div>
+<!-- Small Feature 1 -->
+<div class="glass-card rounded-2xl p-8 flex flex-col justify-end min-h-[300px] group hover:border-secondary/30 transition-colors">
+<div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-2xl mb-2 relative z-10">Absolute Control</h3>
+<p class="font-body-md text-body-md text-on-surface-variant relative z-10">Fine-tune lighting, camera angles, and emotional tenor with semantic parameters.</p>
+</div>
+<!-- Small Feature 2 -->
+<div class="glass-card rounded-2xl p-8 flex flex-col justify-end min-h-[300px] group hover:border-secondary/30 transition-colors">
+<div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="group_work">group_work</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-2xl mb-2 relative z-10">Shared Canvas</h3>
+<p class="font-body-md text-body-md text-on-surface-variant relative z-10">Collaborate asynchronously with global teams in a unified creative workspace.</p>
+</div>
+<!-- Medium Feature -->
+<div class="md:col-span-2 glass-card rounded-2xl p-8 flex flex-col justify-end min-h-[300px] group hover:border-primary/30 transition-colors relative overflow-hidden">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center opacity-20 group-hover:opacity-30 transition-opacity mix-blend-screen" data-alt="A macro shot of an advanced digital timeline interface for video editing, glowing softly in dark mode. Layers of video tracks, audio waveforms, and AI processing nodes visible. Professional, intricate, premium UI aesthetic with deep space grey and vibrant cyan accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnmfcFgKO7HcQoYETI99VXVYkCqX0EKnX2cbeimKNCNvB4BtqB2v0rm5Qw9gXkUviItKsfSrwHz9WZRaEUS6EZqk7SulQ9XHHoVJXzQLLGLT9ZIAevz4YKdThOv4NaA09Zfg_ylxCwyWv_W7_PP2ahzx-jQtvoxZaPMA-wEZcevapJS0f87AaFzE56exzpKKUg1uobC-vP_YozRTAmu9BiCEIRvIO5bO-AX36VmwgA9BSj2HBLkSEu')"></div>
+<div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform z-10">
+<span class="material-symbols-outlined text-secondary" data-icon="movie">movie</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 relative z-10">Infinite Stock library</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md relative z-10">Never search for b-roll again. Describe exactly what you need, and SR Production manifests it.</p>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto relative z-10">
+<div class="glass-card rounded-3xl p-12 md:p-24 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none"></div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-6 relative z-10">Ready to Direct?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10 relative z-10">Join thousands of avant-garde creators pushing the boundaries of visual storytelling.</p>
+<button class="bg-primary text-on-primary px-10 py-5 rounded-full glow-accent hover:bg-primary-fixed transition-all hover:scale-105 active:scale-95 font-label-sm text-label-sm font-bold uppercase tracking-widest relative z-10">
+                        Initialize Project
+                 </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/5 w-full py-section-gap relative z-20">
+<div class="flex flex-col md:flex-row justify-between items-start px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto gap-gutter">
+<div class="mb-8 md:mb-0">
+<a class="font-headline-md text-headline-md font-black text-on-surface mb-4 block" href="#">
+                    SR Production
+                </a>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 SR Production. Cinematic AI Excellence.</p>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">AI Ethics</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Press Kit</a>
+</div>
+</div>
+</footer>
+</body></html>
